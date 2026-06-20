@@ -6,7 +6,6 @@ from scipy.interpolate import griddata
 from mpl_toolkits.axes_grid1 import make_axes_locatable
 import streamlit as st
 import pandas as pd
-import seaborn as sns 
 
 # Evitar que matplotlib intente abrir ventanas GUI en segundo plano
 plt.switch_backend('Agg')
