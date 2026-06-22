@@ -170,7 +170,7 @@ if uploaded_file is not None:
     coordinates = ""
     current_case = None
 
-    lines = [line.decode(""utf-8-sig"").strip() for line in uploaded_file.readlines()]
+    lines = [line.decode("utf-8-sig").strip() for line in uploaded_file.readlines()]
 
     for line in lines:
         if header_pattern.match(line):
