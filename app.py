@@ -151,8 +151,8 @@ def compute_global_rotation_dataframe(cases):
         if rows >= 3 and cols >= 3:
             for i in range(1, rows - 1):
                 for j in range(1, cols - 1):
-                    du_dy = (U_matrix[i + 1, j] - U_matrix[i - 1, j]) / delta_y
-                    dv_dx = (V_matrix[i, j + 1] - V_matrix[i, j - 1]) / delta_x
+                    du_dy = (U_matrix[i + 1, j] - U_matrix[i - 1, j]) / (2 * delta_y)
+                    dv_dx = (V_matrix[i, j + 1] - V_matrix[i, j - 1]) / (2 * delta_x)
                     zeta = du_dy - dv_dx
                     records.append({
                         "Casos": header,
@@ -637,8 +637,8 @@ if uploaded_file is not None and len(cases) > 0:
             if rows >= 3 and cols >= 3:
                 for i in range(1, rows - 1):
                     for j in range(1, cols - 1):
-                        du_dy = (U_matrix[i + 1, j] - U_matrix[i - 1, j]) / delta_y
-                        dv_dx = (V_matrix[i, j + 1] - V_matrix[i, j - 1]) / delta_x
+                        du_dy = (U_matrix[i + 1, j] - U_matrix[i - 1, j]) / (2 * delta_y)
+                        dv_dx = (V_matrix[i, j + 1] - V_matrix[i, j - 1]) / (2 * delta_x)
                         zeta_matrix[i, j] = du_dy - dv_dx
                         mask_puntos_internos[i, j] = True
 
