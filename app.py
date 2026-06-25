@@ -252,6 +252,16 @@ if uploaded_file is not None and len(cases) > 0:
                             v_val = val[3:dash_idx] if dash_idx != -1 else val[3:]
                             U_c, V_c = calculate_uv(int(d_val), int(v_val) if v_val else 0)
                             
+                            # --- INCORPORACIÓN DEL VECTOR DE VIENTO (FLECHA) ---
+                            # scale_factor controla el tamaño visual de la flecha. Ajustar si es necesario.
+                            scale_factor = 0.015 
+                            ax1.quiver(
+                                j, i, U_c, V_c, 
+                                angles='xy', scale_units='xy', scale=1/scale_factor, 
+                                color='#00a2ff', width=0.005, headwidth=4, headlength=4
+                            )
+                            # ----------------------------------------------------
+                            
                             ax1.text(j, i + 0.35, "D     V", ha='center', fontsize=9, color='dimgray')
                             ax1.text(j, i + 0.15, f"{d_val}  {v_val}", ha='center', fontsize=9, weight='bold')
                             ax1.text(j, i - 0.40, f"u={U_c:.2f}\nv={V_c:.2f}", ha='center', fontsize=8, color='blue', weight='bold')
