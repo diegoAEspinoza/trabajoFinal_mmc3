@@ -579,11 +579,11 @@ if uploaded_file is not None and len(cases) > 0:
                     plt.close(fig_f450)
                     st.markdown("---")
 
-# -------------------------------------------------------------------------
+    # -------------------------------------------------------------------------
     # MODO 5: TASA DE ROTACIÓN (DIFERENCIAS FINITAS)
     # -------------------------------------------------------------------------
     elif opcion_menu == "🌀 Tasa de Rotación (Diferencias Finitas)":
-        import math  # <-- AÑADIDO PARA LA CORRECCIÓN ESFÉRICA
+        import math
         
         st.title("Análisis Dinámico: Tasa de Rotación ($\zeta$)")
         st.markdown(
