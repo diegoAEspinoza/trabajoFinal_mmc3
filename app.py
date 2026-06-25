@@ -254,11 +254,13 @@ if uploaded_file is not None and len(cases) > 0:
                             
                             # --- INCORPORACIÓN DEL VECTOR DE VIENTO (FLECHA) ---
                             # scale_factor controla el tamaño visual de la flecha. Ajustar si es necesario.
-                            scale_factor = 0.015 
+                            scale_factor = 0.012 # Ligeramente menor para evitar invasiones
                             ax1.quiver(
                                 j, i, U_c, V_c, 
                                 angles='xy', scale_units='xy', scale=1/scale_factor, 
-                                color='#00a2ff', width=0.005, headwidth=4, headlength=4
+                                color='#00a2ff', width=0.005, headwidth=4, headlength=4,
+                                pivot='middle', # <--- CENTRA LA FLECHA EN EL PUNTO ROJO
+                                zorder=2        # <--- MANDA LA FLECHA DETRÁS DEL TEXTO
                             )
                             # ----------------------------------------------------
                             
