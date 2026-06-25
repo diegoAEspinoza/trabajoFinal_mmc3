@@ -259,7 +259,7 @@ if uploaded_file is not None and len(cases) > 0:
                                 j, i, U_c, V_c, 
                                 angles='xy', scale_units='xy', scale=1/scale_factor, 
                                 color='#00a2ff', width=0.005, headwidth=4, headlength=4,
-                                pivot='middle', # <--- CENTRA LA FLECHA EN EL PUNTO ROJO
+                                #pivot='middle', # <--- CENTRA LA FLECHA EN EL PUNTO ROJO
                                 zorder=2        # <--- MANDA LA FLECHA DETRÁS DEL TEXTO
                             )
                             # ----------------------------------------------------
