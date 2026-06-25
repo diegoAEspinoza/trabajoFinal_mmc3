@@ -153,7 +153,7 @@ def compute_global_rotation_dataframe(cases):
                 for j in range(1, cols - 1):
                     du_dy = (U_matrix[i + 1, j] - U_matrix[i - 1, j]) / (2 * delta_y)
                     dv_dx = (V_matrix[i, j + 1] - V_matrix[i, j - 1]) / (2 * delta_x)
-                    zeta = du_dy - dv_dx
+                    zeta = dv_dx - du_dy
                     records.append({
                         "Casos": header,
                         "Tipo": "F450",
@@ -639,7 +639,7 @@ if uploaded_file is not None and len(cases) > 0:
                     for j in range(1, cols - 1):
                         du_dy = (U_matrix[i + 1, j] - U_matrix[i - 1, j]) / (2 * delta_y)
                         dv_dx = (V_matrix[i, j + 1] - V_matrix[i, j - 1]) / (2 * delta_x)
-                        zeta_matrix[i, j] = du_dy - dv_dx
+                        zeta_matrix[i, j] = dv_dx - du_dy
                         mask_puntos_internos[i, j] = True
 
             ax.set_xticks(range(cols))
