@@ -588,7 +588,7 @@ if uploaded_file is not None and len(cases) > 0:
             """
             Este módulo calcula la **Tasa de Rotación** ($\zeta$) del viento utilizando el esquema de 
             **Diferencias Finitas Centradas** a partir de las componentes vectoriales $u$ y $v$:
-            $$\zeta = \\frac{\partial u}{\partial y} - \\frac{\partial v}{\partial x}$$
+            $$\zeta = \\frac{\partial v}{\partial x} - \\frac{\partial u}{\partial y}$$
             """
         )
 
