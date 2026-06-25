@@ -279,7 +279,7 @@ if uploaded_file is not None and len(cases) > 0:
                             
                             ax1.text(j, i + 0.35, "D     V", ha='center', fontsize=9, color='dimgray')
                             ax1.text(j, i + 0.15, f"{d_val}  {v_val}", ha='center', fontsize=9, weight='bold')
-                            ax1.text(j, i - 0.40, f"u={U_c:.2f}\nv={V_c:.2f}", ha='center', fontsize=8, color='blue', weight='bold')
+                            ax1.text(j, i - 0.40, f"u={U_c:.2f}\nv={V_c:.2f}", ha='center', fontsize=11, color='blue', weight='bold')
             ax1.set_xlim(-0.5, len(longitudes) - 0.5)
             ax1.set_ylim(-0.7, len(sorted_lines) - 0.2)
 
