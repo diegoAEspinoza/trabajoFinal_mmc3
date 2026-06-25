@@ -579,10 +579,12 @@ if uploaded_file is not None and len(cases) > 0:
                     plt.close(fig_f450)
                     st.markdown("---")
 
-    # -------------------------------------------------------------------------
+# -------------------------------------------------------------------------
     # MODO 5: TASA DE ROTACIÓN (DIFERENCIAS FINITAS)
     # -------------------------------------------------------------------------
     elif opcion_menu == "🌀 Tasa de Rotación (Diferencias Finitas)":
+        import math  # <-- AÑADIDO PARA LA CORRECCIÓN ESFÉRICA
+        
         st.title("Análisis Dinámico: Tasa de Rotación ($\zeta$)")
         st.markdown(
             """
@@ -630,17 +632,29 @@ if uploaded_file is not None and len(cases) > 0:
                                 U_matrix[i, j] = u_c
                                 V_matrix[i, j] = v_c
 
-            delta_x, delta_y = 5, 5
+            # --- INCORPORACIÓN DE CÁLCULO FÍSICO REAL ---
+            delta_x_grados, delta_y_grados = 5, 5
             zeta_matrix = np.zeros((rows, cols))
             mask_puntos_internos = np.zeros((rows, cols), dtype=bool)
 
             if rows >= 3 and cols >= 3:
                 for i in range(1, rows - 1):
+                    # 1. Corrección esférica y conversión a millas náuticas (nm)
+                    latitud_actual = int(sorted_lines[i][:-1]) / 10.0
+                    cos_lat = math.cos(math.radians(latitud_actual))
+                    
+                    dy_nm = delta_y_grados * 60 
+                    dx_nm = delta_x_grados * 60 * cos_lat 
+                    
                     for j in range(1, cols - 1):
-                        du_dy = (U_matrix[i + 1, j] - U_matrix[i - 1, j]) / (2 * delta_y)
-                        dv_dx = (V_matrix[i, j + 1] - V_matrix[i, j - 1]) / (2 * delta_x)
+                        # 2. Diferencias finitas usando distancias reales
+                        du_dy = (U_matrix[i + 1, j] - U_matrix[i - 1, j]) / (2 * dy_nm)
+                        dv_dx = (V_matrix[i, j + 1] - V_matrix[i, j - 1]) / (2 * dx_nm)
+                        
+                        # 3. Cálculo de la Vorticidad
                         zeta_matrix[i, j] = dv_dx - du_dy
                         mask_puntos_internos[i, j] = True
+            # ---------------------------------------------
 
             ax.set_xticks(range(cols))
             ax.set_xticklabels([f"{lon}°W" for lon in longitudes])
@@ -658,6 +672,7 @@ if uploaded_file is not None and len(cases) > 0:
                         ax.plot(j, i, 'go', markersize=8)
                         val_zeta = zeta_matrix[i, j]
                         color_txt = 'firebrick' if val_zeta >= 0 else 'navy'
+                        # Etiqueta actualizada para reflejar precisión de unidad real
                         ax.text(j, i + 0.2, f"$\zeta$={val_zeta:.3f}", ha='center', fontsize=9, weight='bold', color=color_txt)
                     else:
                         ax.plot(j, i, 'o', color='lightgray', markersize=6)
