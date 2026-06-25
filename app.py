@@ -240,8 +240,9 @@ if uploaded_file is not None and len(cases) > 0:
             sorted_lines = n_values + s_values
             sorted_idx = [n_lines.index(v) for v in sorted_lines]
 
-            ax1 = fig.add_subplot(1, 2, 1)
-            ax2 = fig.add_subplot(1, 2, 2, projection='polar') 
+            gs = fig.add_gridspec(2, 1, height_ratios=[1.6, 1])
+            ax1 = fig.add_subplot(gs[0])
+            ax2 = fig.add_subplot(gs[1], projection='polar')
 
             ax1.set_xticks(range(len(longitudes)))
             ax1.set_xticklabels([f"{lon}°W" for lon in longitudes])
@@ -283,7 +284,8 @@ if uploaded_file is not None and len(cases) > 0:
             ax1.set_ylim(-0.7, len(sorted_lines) - 0.2)
 
             create_wind_rose_subplot(ax2, [f450_clean[i] for i in sorted_idx], [f"{int(l[:-1])/10.0}°{l[-1]}" for l in sorted_lines], "Wind Rose for F450")
-            fig.suptitle(title, fontsize=20, weight='bold', y=1.02)
+            #fig.suptitle(title, fontsize=20, weight='bold', y=1.02)
+            fig.suptitle(title, fontsize=20, weight='bold')
             fig.tight_layout(pad=3.0) 
 
         for case in cases:
@@ -293,7 +295,8 @@ if uploaded_file is not None and len(cases) > 0:
                 n_lines = [s['n_line'] for s in case['sections'] if s['n_line']]
                 coords = [s['coordinates'] for s in case['sections'] if s['coordinates']]
                 if f450:
-                    fig = plt.figure(figsize=(16, 6))
+                    #fig = plt.figure(figsize=(16, 6))
+                    fig = plt.figure(figsize=(12, 15))
                     plot_tab1(fig, f450, header, n_lines, coords)
                     st.pyplot(fig)
                     plt.close(fig)
