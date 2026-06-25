@@ -100,8 +100,10 @@ def extract_temperature(data):
         return temperature
     return None
 
+import math # Asegúrate de que math está importado al inicio del script
+
 def compute_global_rotation_dataframe(cases):
-    """Pre-calcula la tasa de rotación EXCLUSIVAMENTE para el nivel F450."""
+    """Pre-calcula la tasa de rotación EXCLUSIVAMENTE para el nivel F450, aplicando la física."""
     records = []
     for case in cases:
         if 'header' not in case:
@@ -115,7 +117,6 @@ def compute_global_rotation_dataframe(cases):
             continue
             
         try:
-            # CORRECCIÓN: Dividir longitud entre 10
             longitudes = [int(lon[:-1])/10.0 for lon in coords[0].split() if lon.endswith('W')]
         except Exception:
             continue
@@ -147,17 +148,28 @@ def compute_global_rotation_dataframe(cases):
                             U_matrix[i, j] = u_c
                             V_matrix[i, j] = v_c
                             
-        delta_x, delta_y = 5, 5
+        # --- CÁLCULO FÍSICO CORREGIDO ---
+        delta_x_grados, delta_y_grados = 5, 5
         if rows >= 3 and cols >= 3:
             for i in range(1, rows - 1):
+                # 1. Extraemos la latitud actual para la corrección
+                latitud_actual = int(sorted_lines[i][:-1]) / 10.0
+                cos_lat = math.cos(math.radians(latitud_actual))
+                
+                # 2. Conversión de grados a millas náuticas
+                dy_nm = delta_y_grados * 60 
+                dx_nm = delta_x_grados * 60 * cos_lat 
+                
                 for j in range(1, cols - 1):
-                    du_dy = (U_matrix[i + 1, j] - U_matrix[i - 1, j]) / (2 * delta_y)
-                    dv_dx = (V_matrix[i, j + 1] - V_matrix[i, j - 1]) / (2 * delta_x)
+                    # 3. Diferencias finitas con base física
+                    du_dy = (U_matrix[i + 1, j] - U_matrix[i - 1, j]) / (2 * dy_nm)
+                    dv_dx = (V_matrix[i, j + 1] - V_matrix[i, j - 1]) / (2 * dx_nm)
+                    
                     zeta = dv_dx - du_dy
                     records.append({
                         "Casos": header,
                         "Tipo": "F450",
-                        "Tasa de Rotación": round(zeta, 4),
+                        "Tasa de Rotación": round(zeta, 3), # Usamos 3 decimales igual que el mapa
                         "Longitud": f"{longitudes[j]}°W"
                     })
     return pd.DataFrame(records)
